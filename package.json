@@ -1,0 +1,18 @@
+{
+  "name": "long2mind",
+  "version": "1.0.0",
+  "description": "Long2Mind - 长文转大纲工具",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^2.7.16",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.2.0",
+    "vite": "^5.0.0"
+  }
+}
