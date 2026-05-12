@@ -20,10 +20,10 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'text 参数缺失或格式错误' });
   }
 
-  const apiKey = process.env.DEEPSEEK_API_KEY;
+  const apiKey = process.env.GLM_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ error: 'DEEPSEEK_API_KEY 未配置' });
+    return res.status(500).json({ error: 'GLM_API_KEY 未配置' });
   }
 
   try {
@@ -40,9 +40,9 @@ module.exports = async (req, res) => {
 ${text}`;
 
     const response = await axios.post(
-      'https://api.deepseek.com/v1/chat/completions',
+      'https://open.bigmodel.cn/api/paas/v4/chat/completions',
       {
-        model: 'deepseek-chat',
+        model: 'glm-4-flash',
         messages: [
           { role: 'user', content: prompt }
         ],
@@ -61,12 +61,12 @@ ${text}`;
     res.status(200).json({ outline });
 
   } catch (error) {
-    console.error('DeepSeek API error:', error.response?.data || error.message);
+    console.error('智谱 API error:', error.response?.data || error.message);
     
     if (error.response?.status === 401) {
-      return res.status(500).json({ error: 'DeepSeek API Key 无效' });
+      return res.status(500).json({ error: '智谱 API Key 无效' });
     }
     
-    res.status(500).json({ error: 'AI 服务调用失败，请重试' });
+    res.status(500).json({ error: '智谱服务调用失败，请重试' });
   }
 };
