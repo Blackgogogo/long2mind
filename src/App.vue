@@ -6,12 +6,12 @@
     </div>
 
     <div class="card">
-      <textarea 
-        v-model="inputText" 
+      <textarea
+        v-model="inputText"
         placeholder="粘贴你的长文本..."
       ></textarea>
-      <button 
-        class="btn" 
+      <button
+        class="btn"
         @click="generateOutline"
         :disabled="loading || !inputText.trim()"
       >
@@ -54,16 +54,16 @@ export default {
   methods: {
     async generateOutline() {
       if (!this.inputText.trim()) return;
-      
+
       this.loading = true;
       this.error = '';
       this.outline = '';
-      
+
       try {
         const response = await axios.post('/api/outline', {
           text: this.inputText
         });
-        
+
         this.outline = response.data.outline;
       } catch (err) {
         this.error = err.response?.data?.error || '生成失败，请重试';
